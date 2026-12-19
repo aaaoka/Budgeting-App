@@ -31,6 +31,9 @@ void SpendingCategory::SetAllocatedAmount(double nAAmt) {
 double SpendingCategory::GetAmountSpent() {
 	return amountSpent; }
 
+double SpendingCategory::GetRemainingAmount() {
+	return allocatedAmount - amountSpent; }
+
 void SpendingCategory::AddPurchase(Transaction nTrans) {
 	transactions.push_back(nTrans);
 	amountSpent += nTrans.GetAmount(); }
@@ -41,3 +44,6 @@ void SpendingCategory::RemovePurchase(int index) {
 
 Transaction SpendingCategory::GetPurchase(int index) {
 	return transactions.at(index); }
+
+int SpendingCategory::GetPurchaseCount() {
+	return static_cast<int>(transactions.size()); }

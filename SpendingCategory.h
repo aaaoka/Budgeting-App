@@ -13,9 +13,11 @@ public:
 	double GetAllocatedAmount();
 	void SetAllocatedAmount(double nAAmt);
 	double GetAmountSpent();
+	double GetRemainingAmount();
 	void AddPurchase(Transaction nTrans);
 	void RemovePurchase(int index);
 	Transaction GetPurchase(int index);
+	int GetPurchaseCount();
 private:
 	string categoryName;
 	double allocatedAmount;

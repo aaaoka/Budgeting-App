@@ -3,6 +3,7 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <limits>
 using namespace std;
 
 string dollars(double amt) { // convert a double to a dollar string
@@ -13,3 +14,7 @@ string dollars(double amt) { // convert a double to a dollar string
 
 void cclear() { // clears console
    std::cout << "\x1B[2J\x1B[H" << std::flush; }
+
+void iclear() { 
+   cin.clear();
+   cin.ignore(numeric_limits<streamsize>::max(), '\n'); }

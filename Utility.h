@@ -5,3 +5,5 @@ using namespace std;
 string dollars(double amt);
 
 void cclear();
+
+void iclear();
