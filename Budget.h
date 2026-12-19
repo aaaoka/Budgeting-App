@@ -11,6 +11,7 @@ class Budget {
 		void SetIncome(double nInc);
 		void AddCategory(SpendingCategory& nCat);
 		SpendingCategory& GetCategory(int index);
+		void RemoveCategory(int index);
 		int GetCategoryCount();
 		double GetAllocatedTotal();
 		double GetRemainingIncome();

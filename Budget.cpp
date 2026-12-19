@@ -20,6 +20,10 @@ void Budget::AddCategory(SpendingCategory& nCat) {
 SpendingCategory& Budget::GetCategory(int index) {
 	return *categories.at(index); }
 
+void Budget::RemoveCategory(int index) {
+	delete categories.at(index);
+	categories.erase(categories.begin() + index); }
+
 int Budget::GetCategoryCount() {
 	return static_cast<int>(categories.size()); }
 

@@ -13,7 +13,8 @@ string dollars(double amt) { // convert a double to a dollar string
    return oss.str(); }
 
 void cclear() { // clears console
-   std::cout << "\x1B[2J\x1B[H" << std::flush; }
+   std::cout << "\x1B[2J\x1B[H" << std::flush;
+   cout << "ENVELOPE BUDGETING SYSTEM\n\n"; }
 
 void iclear() { 
    cin.clear();
