@@ -4,6 +4,6 @@ using namespace std;
 
 string dollars(double amt);
 
-void cclear();
+void cclear(string msg = "", string face = "(~_~)");
 
 void iclear();

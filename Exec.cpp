@@ -31,7 +31,7 @@ void query() {
    auto addCategories = [&]() {
       char choice = 'Y'; cclear();
       while (choice == 'Y' || choice == 'y') {
-         cout << "ENTER A SPENDING CATEGORY: ";
+         cout << "ENTER ENVELOPE NAME: ";
          string categoryName; iclear(); getline(cin, categoryName);
 
          cout << "ENTER AMOUNT TO ALLOCATE: ";
@@ -43,51 +43,51 @@ void query() {
          else {
             SpendingCategory category(categoryName, allocation);
             budget.AddCategory(category);
-            cclear(); cout << "CATEGORY ADDED SUCCESSFULLY.\n"; }
+            cclear("ENVELOPE CREATED SUCCESSFULLY.", "(^_^)"); }
 
-         cout << "\nADD ANOTHER CATEGORY? (Y/N): ";
+         cout << "\nCREATE ANOTHER ENVELOPE? (Y/N): ";
          cin >> choice;  cclear(); } };
    
    auto removeCategory = [&]() {
       cclear();
       if (budget.GetCategoryCount() == 0) {
-         cout << "CANNOT REMOVE CATEGORIES: NO CATEGORIES EXIST.\n";
+         cclear("CANNOT REMOVE CATEGORIES: NO CATEGORIES EXIST.");
          return; }
 
-      cout << "SELECT A CATEGORY TO REMOVE:\n\n";
+      cout << "SELECT AN ENVELOPE TO DELETE:\n\n";
       for (int i = 0; i < budget.GetCategoryCount(); i++) {
          SpendingCategory& category = budget.GetCategory(i);
          cout << i + 1 << ". " << category.GetName() << " - " << dollars(category.GetAllocatedAmount()) << endl; }
 
-      cout << "\nCATEGORY NUMBER: ";
+      cout << "\nSELECTION: ";
       int selection; cin >> selection;
       if (selection < 1 || selection > budget.GetCategoryCount()) {
-         cout << "INVALID CATEGORY.\n";
+         cout << "INVALID SELECTION.\n";
          return; }
 
       budget.RemoveCategory(selection - 1);
-      cclear(); cout << "CATEGORY REMOVED SUCCESSFULLY.\n"; };
+      cclear("ENVELOPE DELETED SUCCESSFULLY.", "(^_^)"); };
  
    auto addPurchases = [&]() {
       cclear();
       if (budget.GetCategoryCount() == 0) {
-         cout << "CANNOT ADD PURCHASES: NO CATEGORIES AVAILABLE.\n";
+         cclear("CANNOT ADD PURCHASES: NO ENVELOPES EXIST.");
          return; }
 
       char choice = 'Y';
       while (choice == 'Y' || choice == 'y') {
-         cout << "SELECT A SPENDING CATEGORY:\n\n";
+         cout << "SELECT AN ENVELOPE:\n\n";
 
          for (int i = 0; i < budget.GetCategoryCount(); i++) {
             SpendingCategory& category = budget.GetCategory(i);
             cout << i + 1 << ". " << category.GetName() << " - " << dollars(category.GetRemainingAmount()) << " remaining\n"; }
 
-         cout << "\nCATEGORY NUMBER: ";
+         cout << "\nSELECTION: ";
          int selection; cin >> selection;
          if (cin.fail()) { iclear(); cclear(); cout << "INVALID INPUT.\n"; continue; }
 
          if (selection < 1 || selection > budget.GetCategoryCount()) {
-            cout << "INVALID CATEGORY.\n";
+            cclear("INVALID SELECTION.", "('_-)");
             continue; }
 
          SpendingCategory& category = budget.GetCategory(selection - 1);
@@ -100,11 +100,11 @@ void query() {
          if (cin.fail() || amount <= 0) { iclear(); cclear(); cout << "INVALID AMOUNT.\n"; continue; }
 
          if (amount > category.GetRemainingAmount()) {
-            cclear(); cout << "INSUFFICIENT CATEGORY FUNDS.\n"; }
+            cclear("INSUFFICIENT ALLOCATED FUNDS.", "(-_-)"); }
          else {
             Transaction purchase(description, amount);
             category.AddPurchase(purchase);
-            cclear(); cout << "PURCHASE ADDED SUCCESSFULLY.\n"; }
+            cclear("PURCHASE ADDED SUCCESSFULLY.", "(^_^)"); }
 
          cout << "\nADD ANOTHER PURCHASE? (Y/N): ";
          cin >> choice; cclear(); } };
@@ -112,25 +112,25 @@ void query() {
    auto removePurchase = [&]() {
       cclear();
       if (budget.GetCategoryCount() == 0) {
-         cout << "CANNOT REMOVE PURCHASES: NO CATEGORIES AVAILABLE.\n";
+         cclear("CANNOT REMOVE PURCHASES: NO ENVELOPES EXIST.");
          return; }
 
-      cout << "SELECT A CATEGORY:\n\n";
+      cout << "SELECT AN ENVELOPE:\n\n";
       for (int i = 0; i < budget.GetCategoryCount(); i++) {
          SpendingCategory& category = budget.GetCategory(i);
          cout << i + 1 << ". " << category.GetName() << endl; }
 
-      cout << "\nCATEGORY NUMBER: ";
+      cout << "\n\nSELECTION: ";
       int selection; cin >> selection;
 
       if (selection < 1 || selection > budget.GetCategoryCount()) {
-         cout << "INVALID CATEGORY.\n";
+         cclear("INVALID SELECTION.", "('_-)");
          return; }
 
       SpendingCategory& category = budget.GetCategory(selection - 1);
       if (category.GetPurchaseCount() == 0) {
          cclear();
-         cout << "NO PURCHASES TO REMOVE FROM THIS CATEGORY.\n";
+         cout << "NO PURCHASES TO REMOVE FROM THIS ENVELOPE.\n";
          return; }
 
       cclear(); cout << "PURCHASE HISTORY - " << category.GetName() << "\n\n";
@@ -139,17 +139,17 @@ void query() {
          cout << i + 1 << ". " << purchase.GetDescription()
             << " - " << dollars(purchase.GetAmount()) << endl; }
 
-      cout << "\nPURCHASE NUMBER TO REMOVE: ";
+      cout << "\nPURCHASE TO REMOVE: ";
       int purchaseSelection; cin >> purchaseSelection;
       if (purchaseSelection < 1 || purchaseSelection > category.GetPurchaseCount()) {
-         cout << "INVALID PURCHASE.\n";
+         cclear("INVALID SELECTION.", "('_-)");
          return; }
 
       category.RemovePurchase(purchaseSelection - 1);
-      cclear(); cout << "PURCHASE REMOVED SUCCESSFULLY.\n"; };
+      cclear("PURCHASE REMOVED SUCCESSFULLY.", "(^_^)"); };
 
    auto printSummary = [&]() {
-   cclear(); cout << "BUDGET SUMMARY\n\n";
+   cclear("HERE IS YOUR BUDGET SUMMARY...", "(^<^)");
    for (int i = 0; i < budget.GetCategoryCount(); i++) {
       SpendingCategory& category = budget.GetCategory(i);
       cout << category.GetName() << endl;
@@ -163,19 +163,19 @@ void query() {
    auto viewCategoryDetails = [&]() {
        cclear();
        if (budget.GetCategoryCount() == 0) {
-           cout << "CANNOT VIEW CATEGORIES: NO CATEGORIES AVAILABLE.\n";
+          cclear("CANNOT VIEW ENVELOPES: NONE EXIST.", "(>_<)");
            return; }
 
-       cout << "SELECT A CATEGORY:\n\n";
+       cout << "SELECT AN ENVELOPE:\n\n";
        for (int i = 0; i < budget.GetCategoryCount(); i++) {
            SpendingCategory& category = budget.GetCategory(i);
-           cout << i + 1 << ". " << category.GetName() << endl; }
+           cout << i + 1 << ". [>*<] <- " << category.GetName() << endl; }
 
-       cout << "\nCATEGORY NUMBER: ";
+       cout << "\nSELECTION: ";
        int selection; cin >> selection;
 
        if (selection < 1 || selection > budget.GetCategoryCount()) {
-           cout << "INVALID CATEGORY.\n";
+           cclear("INVALID SELECTION.", "('_-)");
            return; }
 
        SpendingCategory& category = budget.GetCategory(selection - 1); cclear();
@@ -193,16 +193,16 @@ void query() {
                cout << i + 1 << ". " << purchase.GetDescription()
                     << " - " << dollars(purchase.GetAmount()) << endl; } } };
    
-   int choice = 0; cclear();
+   int choice = 0; cclear("WELCOME!", "(~v~)");
    while (choice != 8) {
       //cclear();
       cout << "\nACTIONS:\n";
-      cout << "  1. Add Spending Category\n";
-      cout << "  2. Record Purchase\n";
+      cout << "  1. Create Envelope\n";
+      cout << "  2. Log Purchase\n";
       cout << "  3. View Budget Summary\n";
-      cout << "  4. View Category Details\n";
+      cout << "  4. View Envelope Details\n";
       cout << "  5. Remove Purchase\n";
-      cout << "  6. Remove Category\n";
+      cout << "  6. Delete Envelope\n";
       cout << "  7. Save Budget\n";
       cout << "  8. Exit\n\n";
       cout << "What would you like to do? ";

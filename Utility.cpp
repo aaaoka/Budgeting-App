@@ -12,9 +12,12 @@ string dollars(double amt) { // convert a double to a dollar string
    oss << "$" << std::fixed << std::setprecision(2) << amt;
    return oss.str(); }
 
-void cclear() { // clears console
+void cclear(string msg, string face) { // clears console, decorates screen, & emoticon
    std::cout << "\x1B[2J\x1B[H" << std::flush;
-   cout << "ENVELOPE BUDGETING SYSTEM\n\n"; }
+   if (msg != "") {
+      cout << "ENVELOPE BUDGETING SYSTEM\n\n" << face << "  <{\"" << msg << "\"}\n\n"; }
+   else {
+      cout << "ENVELOPE BUDGETING SYSTEM\n\n('v')\n\n"; } }
 
 void iclear() { 
    cin.clear();
