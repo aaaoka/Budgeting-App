@@ -16,3 +16,18 @@ void Budget::SetIncome(double nInc) {
 
 void Budget::AddCategory(SpendingCategory& nCat) {
 	categories.push_back(new SpendingCategory(nCat)); }
+
+SpendingCategory& Budget::GetCategory(int index) {
+	return *categories.at(index); }
+
+int Budget::GetCategoryCount() {
+	return static_cast<int>(categories.size()); }
+
+double Budget::GetAllocatedTotal() {
+	double total = 0.0;
+	for (SpendingCategory* category : categories) {
+		total += category->GetAllocatedAmount(); }
+	return total; }
+
+double Budget::GetRemainingIncome() {
+	return totalIncome - GetAllocatedTotal(); }

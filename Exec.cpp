@@ -23,8 +23,31 @@ void test() { //random anything to test
 	cout << myJoy.GetName() << ", " << dollars(myJoy.GetAllocatedAmount()) << endl << dollars(myJoy.GetAmountSpent()); }
 
 void query() {
-	cout << "WELCOME TO ENVELOPE.\n\nENTER YOUR INCOME TO GET STARTED: ";
-	double income;
-	cin >> income;
-	cclear();
-	cout << dollars(income) << " entered."; }
+	cout << "WELCOME TO ENVELOPE.\n\nENTER YOUR INCOME TO GET STARTED: "; // COULD BE HARDENED BY INPUT FILTERING
+	double income; cin >> income;
+	Budget budget(income);
+	cclear(); cout << dollars(budget.GetIncome()) << " entered.\n\n"; /* test line */
+   
+   char choice = 'Y';
+   while (choice == 'Y' || choice == 'y') {
+      cout << "ENTER A SPENDING CATEGORY: ";
+      string categoryName; cin.ignore(); getline(cin, categoryName);
+
+      cout << "ENTER AMOUNT TO ALLOCATE: ";
+      double allocation; cin >> allocation;
+
+      if (allocation > budget.GetRemainingIncome()) { // check whether sufficient income remains
+         cclear(); cout << "INSUFFICIENT FUNDS.\n"; }
+      else {
+         SpendingCategory category(categoryName, allocation);
+         budget.AddCategory(category);
+         cclear(); cout << "CATEGORY ADDED SUCCESSFULLY.\n"; }
+
+      cout << "\nADD ANOTHER CATEGORY? (Y/N): ";
+      cin >> choice; }
+
+   cclear(); cout << "\nBUDGET CATEGORIES\n"; // test preview
+   for (int i = 0; i < budget.GetCategoryCount(); i++) {
+      SpendingCategory& category = budget.GetCategory(i);
+      cout << category.GetName() << ": " << dollars(category.GetAllocatedAmount()) << endl; }
+   cout << "\nUNALLOCATED INCOME: " << dollars(budget.GetRemainingIncome()) << endl; }

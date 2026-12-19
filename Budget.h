@@ -10,6 +10,10 @@ class Budget {
 		double GetIncome();
 		void SetIncome(double nInc);
 		void AddCategory(SpendingCategory& nCat);
+		SpendingCategory& GetCategory(int index);
+		int GetCategoryCount();
+		double GetAllocatedTotal();
+		double GetRemainingIncome();
 	private:
 		double totalIncome;
 		vector<SpendingCategory*> categories; };
