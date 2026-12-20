@@ -12,45 +12,45 @@ void exec() {
 	query(); }
 
 void query() {
-// INITIALIZATION & LOADING
+// [INITIALIZATION & LOADING]                                                                                    > INITIALIZATION & LOADING:
    cout << "WELCOME TO ENVELOPE.\n\n" << "LOAD EXISTING BUDGET? (Y/N): ";
 
-   Budget budget(0.0); char loadChoice; cin >> loadChoice;
-   if (loadChoice == 'Y' || loadChoice == 'y') {
-      if (budget.LoadFromFile("budget.txt")) { // load
+   Budget budget(0.0); char loadChoice; cin >> loadChoice;                                                         
+   if (loadChoice == 'Y' || loadChoice == 'y') {                                                                   // LOADING EXISTING BUDGET
+      if (budget.LoadFromFile("budget.txt")) {                                                                       // load file
          cclear("BUDGET LOADED SUCCESSFULLY.", "(^_^)"); }
       else {
-         cclear("COULD NOT LOAD BUDGET. STARTING NEW BUDGET.", "(o_O)"); } } // create new budget if file fails to load
+         cclear("COULD NOT LOAD BUDGET. STARTING NEW BUDGET.", "(o_O)"); } }                                         // create new budget if file fails to load
 
-   if (budget.GetIncome() == 0.0) {
+   if (budget.GetIncome() == 0.0) {                                                                                // CREATING NEW BUDGET
       cout << "ENTER YOUR INCOME TO GET STARTED: ";
-      double income; cin >> income; // input user income
+      double income; cin >> income;                                                                                  // input user income
       if (cin.fail() || income <= 0) {
          iclear();
-         cout << "INVALID INCOME. RESTART THE PROGRAM AND TRY AGAIN.\n"; return; } // exit when user inputs invalid budget
-      budget.SetIncome(income); } // create budget instance based on input income
+         cout << "INVALID INCOME. RESTART THE PROGRAM AND TRY AGAIN.\n"; return; }                                   // exit when user inputs invalid budget
+      budget.SetIncome(income); }
 
-// MENU OPTION LAMBDAS
-   auto addCategories = [&]() {
+// [MENU OPTION LAMBDAS]                                                                                         > MENU OPTION LAMBDAS:
+   auto addCategories = [&]() {                                                                                    // ADD CATEGORIES (ENVELOPES):
       char choice = 'Y'; cclear();
       while (choice == 'Y' || choice == 'y') {
          cout << "ENTER ENVELOPE NAME: ";
          string categoryName; iclear(); getline(cin, categoryName);
-         if (categoryName.empty()) {
+         if (categoryName.empty()) {                                                                                 // cancel if empty category name provided
             cclear("ENVELOPE NAME CANNOT BE EMPTY."); continue; }
 
          cout << "ENTER AMOUNT TO ALLOCATE: ";
          double allocation; cin >> allocation;
          if (cin.fail() || allocation <= 0) { iclear(); cclear(); cout << "INVALID AMOUNT.\n"; continue; }
 
-         if (allocation > budget.GetRemainingIncome()) { // check whether sufficient income remains
+         if (allocation > budget.GetRemainingIncome()) {                                                             // check whether sufficient income remains
             cclear(); cout << "INSUFFICIENT FUNDS.\n"; }
          else {
             SpendingCategory category(categoryName, allocation);
             budget.AddCategory(category);
             cclear("ENVELOPE CREATED SUCCESSFULLY.", "(^_^)"); }
 
-         cout << "\nCREATE ANOTHER ENVELOPE? (Y/N): ";
+         cout << "\nCREATE ANOTHER ENVELOPE? (Y/N): ";                                                               // ask to create another category
          cin >> choice;
          if (choice != 'Y' && choice != 'y' && choice != 'N' && choice != 'n') {
             iclear();
@@ -58,31 +58,31 @@ void query() {
             choice = 'Y'; continue; }
          cclear(); } };
    
-   auto removeCategory = [&]() {
+   auto removeCategory = [&]() {                                                                                   // REMOVE CATEGORIES (ENVELOPES):
       cclear();
-      if (budget.GetCategoryCount() == 0) {
+      if (budget.GetCategoryCount() == 0) {                                                                          // exit if no categories exist
          cclear("CANNOT REMOVE CATEGORIES: NO CATEGORIES EXIST.");
          return; }
 
       cout << "SELECT AN ENVELOPE TO DELETE:\n";
-      for (int i = 0; i < budget.GetCategoryCount(); i++) {
+      for (int i = 0; i < budget.GetCategoryCount(); i++) {                                                          // display categories
          SpendingCategory& category = budget.GetCategory(i);
          cout << "  " << i + 1 << ". [>*<] <- " << category.GetName() << " (" <<dollars(category.GetAllocatedAmount()) << " remaining)\n"; }
 
       cout << "\nSELECTION: ";
-      int selection; cin >> selection;
-      if (selection < 1 || selection > budget.GetCategoryCount()) {
+      int selection; cin >> selection;                                                                               // get which category to delete
+      if (selection < 1 || selection > budget.GetCategoryCount()) {                                                  // cancel if selection invalid
          cclear("INVALID SELECTION.", "('_-)"); return; }
-      if (cin.fail()) {
+      if (cin.fail()) {                                                                                              // cancel if input invalid
          iclear();
          cclear("INVALID INPUT.", "('_-)"); return; }
 
-      budget.RemoveCategory(selection - 1);
+      budget.RemoveCategory(selection - 1);                                                                          // remove selection
       cclear("ENVELOPE DELETED SUCCESSFULLY.", "(*_*)"); };
  
-   auto addPurchases = [&]() {
+   auto addPurchases = [&]() {                                                                                     // LOG PURCHASES:
       cclear();
-      if (budget.GetCategoryCount() == 0) {
+      if (budget.GetCategoryCount() == 0) {                                                                          // cancel if no categories to add to
          cclear("CANNOT ADD PURCHASES: NO ENVELOPES EXIST.");
          return; }
 
@@ -90,19 +90,17 @@ void query() {
       while (choice == 'Y' || choice == 'y') {
          cout << "SELECT AN ENVELOPE:\n";
 
-         for (int i = 0; i < budget.GetCategoryCount(); i++) {
+         for (int i = 0; i < budget.GetCategoryCount(); i++) {                                                       // display categories
             SpendingCategory& category = budget.GetCategory(i);
             cout << "  " << i + 1 << ". [>*<] <- " << category.GetName() << " (" << dollars(category.GetRemainingAmount()) << " remaining)\n"; }
 
          cout << "\nSELECTION: ";
-         int selection; cin >> selection;
-         if (cin.fail()) { iclear(); cclear(); cout << "INVALID INPUT.\n"; continue; }
-
-         if (selection < 1 || selection > budget.GetCategoryCount()) {
+         int selection; cin >> selection;                                                                            // get selection input
+         if (cin.fail()) { iclear(); cclear(); cout << "INVALID INPUT.\n"; continue; }                               // cancel if input invalid
+         if (selection < 1 || selection > budget.GetCategoryCount()) {                                               // cancel if selection invalid
             cclear("INVALID SELECTION.", "('_-)");
             continue; }
-
-         SpendingCategory& category = budget.GetCategory(selection - 1);
+         SpendingCategory& category = budget.GetCategory(selection - 1);                                             // get selection instance
 
          iclear(); cout << "PURCHASE DESCRIPTION: ";
          string description; getline(cin, description);
@@ -128,7 +126,7 @@ void query() {
             choice = 'Y'; continue; }
          cclear(); } };
 
-   auto removePurchase = [&]() {
+   auto removePurchase = [&]() {                                                                                   // REMOVE PURCHASES:
       cclear();
       if (budget.GetCategoryCount() == 0) {
          cclear("CANNOT REMOVE PURCHASES: NO ENVELOPES EXIST.");
@@ -169,11 +167,11 @@ void query() {
       category.RemovePurchase(purchaseSelection - 1);
       cclear("PURCHASE REMOVED SUCCESSFULLY.", "(^_^)"); };
 
-   auto printSummary = [&]() {
+   auto printSummary = [&]() {                                                                                     // DISPLAY BUDGET SUMMARY:
    cclear("HERE IS YOUR BUDGET SUMMARY...", "(^<^)");
    cout << "Total Income: " << dollars(budget.GetIncome());
    cout << "; Unallocated Income: " << dollars(budget.GetRemainingIncome()) << endl;
-   for (int i = 0; i < budget.GetCategoryCount(); i++) {
+   for (int i = 0; i < budget.GetCategoryCount(); i++) {                                                             // display each category & info
       SpendingCategory& category = budget.GetCategory(i);
       cout << endl << category.GetName() << endl;
       cout << "  Allocated: " << dollars(category.GetAllocatedAmount());
@@ -182,7 +180,7 @@ void query() {
       cout << endl; }
    cout << "____________________________________________________________\n"; };
 
-   auto viewCategoryDetails = [&]() {
+   auto viewCategoryDetails = [&]() {                                                                              // VIEW CATEGORY (ENVELOPE) DETAILS:
       cclear();
       if (budget.GetCategoryCount() == 0) {
       cclear("CANNOT VIEW ENVELOPES: NONE EXIST.", "(>_<)"); return; }
@@ -215,7 +213,7 @@ void query() {
             cout << "  " << purchase.GetDescription() << " - " << dollars(purchase.GetAmount()) << endl; } }
       cout << "____________________________________________________________\n"; };
    
-// MAIN MENU LOOP
+// [MAIN MENU LOOP]
    int choice = 0; cclear("WELCOME!", "(~v~)");
    while (choice != 8) { // list options
       cout << "\nACTIONS:\n";
