@@ -12,23 +12,25 @@ void exec() {
 	query(); }
 
 void query() {
+// INITIALIZATION & LOADING
    cout << "WELCOME TO ENVELOPE.\n\n" << "LOAD EXISTING BUDGET? (Y/N): ";
 
    Budget budget(0.0); char loadChoice; cin >> loadChoice;
    if (loadChoice == 'Y' || loadChoice == 'y') {
-      if (budget.LoadFromFile("budget.txt")) {
+      if (budget.LoadFromFile("budget.txt")) { // load
          cclear("BUDGET LOADED SUCCESSFULLY.", "(^_^)"); }
       else {
-         cclear("COULD NOT LOAD BUDGET. STARTING NEW BUDGET.", "(o_O)"); } }
+         cclear("COULD NOT LOAD BUDGET. STARTING NEW BUDGET.", "(o_O)"); } } // create new budget if file fails to load
 
    if (budget.GetIncome() == 0.0) {
       cout << "ENTER YOUR INCOME TO GET STARTED: ";
-      double income; cin >> income;
+      double income; cin >> income; // input user income
       if (cin.fail() || income <= 0) {
          iclear();
-         cout << "INVALID INCOME. RESTART THE PROGRAM AND TRY AGAIN.\n"; return; }
-      budget.SetIncome(income); }
-   
+         cout << "INVALID INCOME. RESTART THE PROGRAM AND TRY AGAIN.\n"; return; } // exit when user inputs invalid budget
+      budget.SetIncome(income); } // create budget instance based on input income
+
+// MENU OPTION LAMBDAS
    auto addCategories = [&]() {
       char choice = 'Y'; cclear();
       while (choice == 'Y' || choice == 'y') {
@@ -213,8 +215,9 @@ void query() {
             cout << "  " << purchase.GetDescription() << " - " << dollars(purchase.GetAmount()) << endl; } }
       cout << "____________________________________________________________\n"; };
    
+// MAIN MENU LOOP
    int choice = 0; cclear("WELCOME!", "(~v~)");
-   while (choice != 8) {
+   while (choice != 8) { // list options
       cout << "\nACTIONS:\n";
       cout << "  1. Create Envelope\n";
       cout << "  2. Log Purchase\n";
@@ -233,7 +236,7 @@ void query() {
       if (choice < 1 || choice > 8) {
          cclear("INVALID SELECTION.", "('_-)"); continue; }
 
-      switch (choice) {
+      switch (choice) { // execute options
          case 1: addCategories(); break;
          case 2: addPurchases(); break;
          case 3: printSummary(); break;

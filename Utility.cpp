@@ -21,6 +21,6 @@ void cclear(string msg, string face) { // clears console, decorates screen, & em
    else {
       cout << "ENVELOPE BUDGETING SYSTEM\n" << spacer << "\n\n ('v')\n" << spacer << "\n\n"; } }
 
-void iclear() { 
+void iclear() {  // prevents leftover input from affecting next input
    cin.clear();
    cin.ignore(numeric_limits<streamsize>::max(), '\n'); }
