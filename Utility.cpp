@@ -14,10 +14,12 @@ string dollars(double amt) { // convert a double to a dollar string
 
 void cclear(string msg, string face) { // clears console, decorates screen, & emoticon
    std::cout << "\x1B[2J\x1B[H" << std::flush;
+   string spacer = "____________________________________________________________";
    if (msg != "") {
-      cout << "ENVELOPE BUDGETING SYSTEM\n\n" << face << "  <{\"" << msg << "\"}\n\n"; }
+      cout << "ENVELOPE BUDGETING SYSTEM\n" << spacer << "\n\n " << face << "  <{\"" << msg << "\"}\n" << spacer << "\n\n";
+   }
    else {
-      cout << "ENVELOPE BUDGETING SYSTEM\n\n('v')\n\n"; } }
+      cout << "ENVELOPE BUDGETING SYSTEM\n" << spacer << "\n\n ('v')\n" << spacer << "\n\n"; } }
 
 void iclear() { 
    cin.clear();

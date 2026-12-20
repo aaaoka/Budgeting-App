@@ -1,0 +1,19 @@
+ENVELOPE_BUDGET_SAVE
+5000
+2
+"Groceries"
+500
+2
+"Bananas"
+2.5
+"Apples"
+10
+"Bills"
+1500
+3
+"Rent"
+1000
+"Car"
+300
+"Car Insurance"
+200
